@@ -1,0 +1,25 @@
+CREATE DATABASE IF NOT EXISTS secondhand;
+USE secondhand;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150),
+  email VARCHAR(150) UNIQUE,
+  phone VARCHAR(50),
+  password VARCHAR(255),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT,
+  title VARCHAR(255),
+  category VARCHAR(100),
+  price DECIMAL(10,2),
+  location VARCHAR(150),
+  description TEXT,
+  photo VARCHAR(255),
+  status VARCHAR(20) DEFAULT 'available',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
